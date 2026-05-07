@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#006d6d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Guía para cuidadores de pacientes en TEC. Hospital Dr. Sótero del Río.">
+<title>TEC Cuidadores — Hospital Dr. Sótero del Río</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#006d6d;--p2:#008080;--pl:#d0ebe8;--pl2:#e8f5f5;
+  --acc:#c9831a;--acl:#fdf0dc;
+  --red:#dc2626;--redl:#fef2f2;--redb:#fca5a5;
+  --amb:#d97706;--ambl:#fffbeb;--ambb:#fcd34d;
+  --grn:#16a34a;--grnl:#f0fdf4;--grnb:#86efac;
+  --txt:#1c2b2b;--txt2:#4a6060;--txt3:#7a9090;
+  --bg:#f0f5f5;--wh:#fff;--br:#d4e4e4;
+  --r:14px;--rs:8px;--rx:20px;
+  --shadow:0 2px 12px rgba(0,109,109,.1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);font-family:'Nunito',sans-serif;color:var(--txt);overflow:hidden}
+#app{display:flex;flex-direction:column;height:100%;max-width:480px;margin:0 auto;position:relative;background:var(--bg)}
+
+/* HEADER */
+header{background:var(--p);padding:14px 16px 12px;display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-wrap{width:40px;height:40px;background:rgba(255,255,255,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-wrap img{width:36px;height:36px;object-fit:contain;border-radius:8px}
+.logo-fallback{width:36px;height:36px;display:flex;align-items:center;justify-content:center}
+header h1{color:#fff;font-size:16px;font-weight:700;line-height:1.2}
+header p{color:rgba(255,255,255,.75);font-size:11px;font-weight:500}
+
+/* MAIN */
+main{flex:1;overflow-y:auto;overflow-x:hidden;padding-bottom:72px}
+section{display:none;padding:16px}
+section.active{display:block}
+.fade-in{animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* BOTTOM NAV */
+nav{position:absolute;bottom:0;left:0;right:0;background:var(--wh);border-top:1px solid var(--br);display:flex;z-index:100}
+nav button{flex:1;border:none;background:transparent;padding:8px 4px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:.15s;color:var(--txt3)}
+nav button.active{color:var(--p)}
+nav button svg{width:22px;height:22px;stroke-width:1.8;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+nav button span{font-size:10px;font-weight:600}
+nav .urg-btn{color:var(--red)}
+nav .urg-btn.active{color:var(--red)}
+
+/* CARDS */
+.card{background:var(--wh);border-radius:var(--r);padding:16px;border:1px solid var(--br);margin-bottom:12px}
+.card-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.icon-box{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.icon-box svg{width:20px;height:20px;stroke-width:2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+h2{font-size:17px;font-weight:700}
+h3{font-size:15px;font-weight:700}
+.label{font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--txt3)}
+
+/* QUICK GRID */
+.quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.quick-card{background:var(--wh);border-radius:var(--r);padding:14px 12px;border:1px solid var(--br);cursor:pointer;transition:.15s;text-align:left}
+.quick-card:active{transform:scale(.97)}
+.quick-card .qc-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.quick-card .qc-icon svg{width:18px;height:18px;stroke-width:2;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.quick-card strong{font-size:13px;font-weight:700;display:block;line-height:1.3}
+.quick-card small{font-size:11px;color:var(--txt3);margin-top:2px;display:block}
+
+/* EMERGENCY BANNER */
+.emer-banner{background:var(--redl);border:1px solid var(--redb);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.emer-banner h3{color:#991b1b;font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.emer-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.emer-row:last-child{margin-bottom:0}
+.emer-row span{font-size:13px;color:#7f1d1d}
+.emer-row a{font-size:16px;font-weight:800;color:var(--red);text-decoration:none;letter-spacing:.5px}
+
+/* QUOTE */
+.quote{background:var(--p);border-radius:var(--r);padding:16px;color:#fff;margin-bottom:12px;text-align:center}
+.quote p{font-size:14px;font-weight:500;line-height:1.6;font-style:italic}
+.quote small{font-size:11px;opacity:.7;margin-top:6px;display:block}
+
+/* ACCORDION */
+.acc-item{background:var(--wh);border-radius:var(--r);border:1px solid var(--br);margin-bottom:8px;overflow:hidden}
+.acc-head{width:100%;background:transparent;border:none;padding:14px 16px;display:flex;align-items:center;gap:10px;cursor:pointer;text-align:left}
+.acc-head:active{background:var(--bg)}
+.acc-badge{font-size:10px;font-weight:700;padding:3px 7px;border-radius:20px}
+.acc-title{flex:1;font-size:14px;font-weight:700;color:var(--txt)}
+.acc-chevron{transition:transform .25s;width:18px;height:18px;stroke:var(--txt3);stroke-width:2;fill:none;flex-shrink:0}
+.acc-body{display:none;padding:0 16px 16px;border-top:1px solid var(--br)}
+.acc-body.open{display:block}
+.acc-chevron.open{transform:rotate(180deg)}
+.acc-body p,.acc-body li{font-size:13px;line-height:1.7;color:var(--txt2);margin-bottom:4px}
+.acc-body ul{padding-left:16px;margin-top:8px}
+.acc-body strong{color:var(--txt)}
+.myth-grid{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.myth-item{background:var(--bg);border-radius:var(--rs);padding:10px 12px}
+.myth-item .myth-q{font-size:12px;font-weight:700;color:var(--red);margin-bottom:2px}
+.myth-item .myth-a{font-size:12px;color:var(--txt2);line-height:1.5}
+.hend-row{display:flex;gap:8px;padding:8px 0;border-bottom:1px solid var(--br);align-items:flex-start}
+.hend-row:last-child{border-bottom:none}
+.hend-num{width:22px;height:22px;background:var(--pl);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--p);flex-shrink:0;margin-top:1px}
+.hend-text strong{font-size:12px;font-weight:700;display:block}
+.hend-text span{font-size:11px;color:var(--txt2);line-height:1.4}
+
+/* CHAT */
+#chat-msgs{height:calc(100vh - 280px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.msg{display:flex;gap:8px;align-items:flex-end}
+.msg.user{flex-direction:row-reverse}
+.msg-bubble{max-width:82%;padding:10px 13px;border-radius:16px;font-size:13px;line-height:1.65;white-space:pre-wrap}
+.msg.bot .msg-bubble{background:var(--wh);border:1px solid var(--br);border-radius:4px 16px 16px 16px;color:var(--txt)}
+.msg.user .msg-bubble{background:var(--p);color:#fff;border-radius:16px 16px 4px 16px}
+.bot-av{width:28px;height:28px;background:var(--pl);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.bot-av svg{width:15px;height:15px;stroke:var(--p);stroke-width:2;fill:none;stroke-linecap:round}
+.chat-input-row{display:flex;gap:8px}
+.chat-input-row input{flex:1;padding:11px 14px;border:1.5px solid var(--br);border-radius:24px;font-family:'Nunito',sans-serif;font-size:14px;background:var(--wh);color:var(--txt);outline:none}
+.chat-input-row input:focus{border-color:var(--p)}
+.send-btn{width:44px;height:44px;background:var(--p);border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s}
+.send-btn:active{transform:scale(.93)}
+.send-btn svg{width:18px;height:18px;stroke:#fff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.quick-qs{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.quick-q{background:var(--wh);border:1px solid var(--br);border-radius:20px;padding:8px 14px;font-size:12px;font-family:'Nunito',sans-serif;cursor:pointer;text-align:left;color:var(--txt2);transition:.15s}
+.quick-q:active{background:var(--pl)}
+.typing{display:flex;gap:5px;align-items:center;padding:10px 14px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--txt3);animation:bounce .9s infinite}
+.dot:nth-child(2){animation-delay:.18s}
+.dot:nth-child(3){animation-delay:.36s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}}
+.chat-notice{background:var(--pl2);border-radius:var(--rs);padding:10px 12px;margin-bottom:12px;display:flex;gap:8px}
+.chat-notice svg{width:15px;height:15px;stroke:var(--p);fill:none;stroke-width:2;flex-shrink:0;margin-top:1px}
+.chat-notice p{font-size:11px;color:var(--p);line-height:1.5}
+
+/* URGENCIAS - DECISION TREE */
+#urg-start,#urg-tree,#urg-result{display:none}
+#urg-start.show,#urg-tree.show,#urg-result.show{display:block}
+.urg-hero{text-align:center;padding:24px 20px;background:var(--wh);border-radius:var(--rx);border:1px solid var(--br);margin-bottom:16px}
+.urg-hero .big-icon{width:64px;height:64px;background:var(--redl);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.urg-hero .big-icon svg{width:32px;height:32px;stroke:var(--red);stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.urg-hero h2{font-size:20px;color:var(--txt);margin-bottom:6px}
+.urg-hero p{font-size:13px;color:var(--txt2);line-height:1.6}
+.start-btn{width:100%;padding:16px;background:var(--p);color:#fff;border:none;border-radius:var(--r);font-size:16px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;transition:.15s;margin-top:16px}
+.start-btn:active{background:var(--p2)}
+.tree-progress{display:flex;gap:4px;margin-bottom:20px}
+.prog-dot{flex:1;height:4px;border-radius:2px;background:var(--br);transition:.3s}
+.prog-dot.done{background:var(--p)}
+.prog-dot.current{background:var(--acc)}
+.tree-question{background:var(--wh);border-radius:var(--rx);padding:20px;border:1px solid var(--br);margin-bottom:16px}
+.tree-question .q-step{font-size:11px;font-weight:700;color:var(--acc);letter-spacing:.5px;margin-bottom:8px}
+.tree-question h3{font-size:17px;font-weight:700;line-height:1.4;color:var(--txt)}
+.yn-row{display:flex;gap:10px;margin-top:16px}
+.yn-btn{flex:1;padding:16px;border:2px solid;border-radius:var(--r);font-size:16px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;transition:.15s}
+.yn-btn:active{transform:scale(.97)}
+.yn-yes{background:var(--grnl);border-color:var(--grn);color:#14532d}
+.yn-no{background:var(--redl);border-color:var(--red);color:#7f1d1d}
+.yn-inv{background:var(--redl);border-color:var(--red);color:#7f1d1d}
+.yn-inv-no{background:var(--grnl);border-color:var(--grn);color:#14532d}
+.multi-opts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.multi-opt{padding:14px 16px;border:2px solid var(--br);border-radius:var(--r);font-size:14px;font-weight:600;font-family:'Nunito',sans-serif;cursor:pointer;background:var(--wh);text-align:left;transition:.15s;color:var(--txt)}
+.multi-opt:active{transform:scale(.98)}
+
+/* RESULT ZONES */
+.result-zone{border-radius:var(--rx);padding:24px 20px;text-align:center;margin-bottom:16px}
+.result-zone.red{background:var(--red);color:#fff}
+.result-zone.yellow{background:#f59e0b;color:#fff}
+.result-zone.green{background:var(--grn);color:#fff}
+.result-zone .rz-icon{width:64px;height:64px;background:rgba(255,255,255,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.result-zone .rz-icon svg{width:32px;height:32px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.result-zone h2{font-size:22px;font-weight:800;margin-bottom:4px}
+.result-zone p{font-size:14px;opacity:.9;line-height:1.5}
+.result-action{background:var(--wh);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.result-action h3{font-size:15px;font-weight:700;margin-bottom:8px}
+.result-action ul{padding-left:16px}
+.result-action li{font-size:13px;line-height:1.7;color:var(--txt2)}
+.call-btn{width:100%;padding:16px;border:none;border-radius:var(--r);font-size:16px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;margin-bottom:10px;transition:.15s}
+.call-btn:active{transform:scale(.97)}
+.call-btn svg{width:20px;height:20px;stroke:currentColor;stroke-width:2.2;fill:none;stroke-linecap:round}
+.call-red{background:var(--red);color:#fff}
+.call-amb{background:#f59e0b;color:#fff}
+.call-grn{background:var(--grn);color:#fff}
+.restart-btn{width:100%;padding:13px;background:var(--wh);border:2px solid var(--p);color:var(--p);border-radius:var(--r);font-size:14px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;transition:.15s;margin-bottom:12px}
+
+/* SYMPTOM SELECTOR */
+.sym-title{font-size:15px;font-weight:700;margin-bottom:12px}
+.sym-list{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
+.sym-item{display:flex;align-items:flex-start;gap:10px;padding:12px;background:var(--wh);border-radius:var(--rs);border:2px solid var(--br);cursor:pointer;transition:.15s}
+.sym-item.selected-red{border-color:var(--red);background:var(--redl)}
+.sym-item.selected-amb{border-color:var(--amb);background:var(--ambl)}
+.sym-item.selected-grn{border-color:var(--grn);background:var(--grnl)}
+.sym-check{width:20px;height:20px;border:2px solid var(--br);border-radius:5px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center}
+.sym-check.checked{background:var(--p);border-color:var(--p)}
+.sym-check.checked::after{content:'✓';color:#fff;font-size:13px;font-weight:800;line-height:1}
+.sym-item span{font-size:13px;font-weight:600;line-height:1.4;color:var(--txt)}
+.sym-zone{font-size:10px;font-weight:700;letter-spacing:.5px;padding:2px 6px;border-radius:4px;margin-left:auto;flex-shrink:0;align-self:flex-start}
+.sz-r{background:var(--redl);color:var(--red)}
+.sz-a{background:var(--ambl);color:var(--amb)}
+.sz-g{background:var(--grnl);color:var(--grn)}
+.eval-btn{width:100%;padding:15px;background:var(--p);color:#fff;border:none;border-radius:var(--r);font-size:15px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer}
+
+/* CUIDADOR */
+.burnout-q{background:var(--wh);border-radius:var(--r);padding:16px;border:1px solid var(--br);margin-bottom:10px}
+.burnout-q p{font-size:14px;font-weight:600;margin-bottom:12px;line-height:1.4}
+.likert{display:flex;gap:6px}
+.likert label{flex:1;text-align:center;cursor:pointer}
+.likert label input{display:none}
+.likert label span{display:block;padding:8px 4px;border-radius:8px;font-size:11px;font-weight:600;border:2px solid var(--br);background:var(--wh);color:var(--txt3);transition:.15s;line-height:1.2}
+.likert label input:checked+span{background:var(--p);color:#fff;border-color:var(--p)}
+.burnout-result{display:none;background:var(--wh);border-radius:var(--rx);padding:20px;border:1px solid var(--br);margin-bottom:12px;text-align:center}
+.burnout-result.show{display:block}
+.burnout-bar{height:12px;border-radius:6px;background:var(--br);margin:14px 0 6px;overflow:hidden}
+.burnout-fill{height:100%;border-radius:6px;transition:width .8s ease}
+.bfill-ok{background:var(--grn)}
+.bfill-alert{background:var(--amb)}
+.bfill-burn{background:var(--red)}
+.burnout-score{font-size:36px;font-weight:800;margin-bottom:4px}
+.burnout-label{font-size:15px;font-weight:700;margin-bottom:8px}
+.burnout-desc{font-size:13px;color:var(--txt2);line-height:1.6}
+.calc-btn{width:100%;padding:14px;background:var(--p);color:#fff;border:none;border-radius:var(--r);font-size:15px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;margin-top:4px}
+.protocol-tabs{display:flex;gap:6px;margin-bottom:14px}
+.ptab{flex:1;padding:8px 4px;border:2px solid var(--br);border-radius:var(--rs);font-size:11px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;background:var(--wh);color:var(--txt3);text-align:center;transition:.15s}
+.ptab.active{background:var(--p);color:#fff;border-color:var(--p)}
+.ptab-content{display:none}
+.ptab-content.active{display:block}
+.protocol-row{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--br)}
+.protocol-row:last-child{border-bottom:none}
+.pr-circle{width:32px;height:32px;border-radius:50%;background:var(--pl);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pr-circle svg{width:16px;height:16px;stroke:var(--p);stroke-width:2;fill:none;stroke-linecap:round}
+.pr-text strong{font-size:13px;font-weight:700;display:block}
+.pr-text span{font-size:12px;color:var(--txt2);line-height:1.4}
+.resource-card{background:var(--pl2);border-radius:var(--r);padding:14px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.resource-card .rc-left strong{font-size:14px;font-weight:700;display:block}
+.resource-card .rc-left span{font-size:12px;color:var(--txt2)}
+.resource-card a{font-size:18px;font-weight:800;color:var(--p);text-decoration:none}
+.script-card{background:var(--wh);border-radius:var(--r);border:1px solid var(--br);padding:14px;margin-bottom:10px}
+.script-card h4{font-size:13px;font-weight:700;color:var(--acc);margin-bottom:8px}
+.script-card blockquote{background:var(--pl2);border-radius:var(--rs);padding:10px 12px;font-size:13px;color:var(--p);font-style:italic;line-height:1.6;border-left:3px solid var(--p)}
+
+/* API SETUP MODAL */
+#setup-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999;align-items:center;justify-content:center;padding:20px}
+#setup-overlay.show{display:flex}
+.setup-modal{background:var(--wh);border-radius:var(--rx);padding:24px;max-width:400px;width:100%}
+.setup-modal h2{font-size:18px;font-weight:800;margin-bottom:6px}
+.setup-modal p{font-size:13px;color:var(--txt2);line-height:1.6;margin-bottom:16px}
+.setup-modal input{width:100%;padding:12px 14px;border:1.5px solid var(--br);border-radius:var(--rs);font-size:14px;font-family:'Nunito',sans-serif;margin-bottom:10px;outline:none}
+.setup-modal input:focus{border-color:var(--p)}
+.setup-modal .setup-btn{width:100%;padding:13px;background:var(--p);color:#fff;border:none;border-radius:var(--r);font-size:15px;font-weight:700;font-family:'Nunito',sans-serif;cursor:pointer;margin-bottom:8px}
+.setup-modal .skip-btn{width:100%;padding:10px;background:transparent;border:2px solid var(--br);color:var(--txt3);border-radius:var(--r);font-size:13px;font-weight:600;font-family:'Nunito',sans-serif;cursor:pointer}
+.setup-modal .setup-note{font-size:11px;color:var(--txt3);line-height:1.5;margin-top:8px}
+
+/* SECTION TITLES */
+.sec-title{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--txt3);margin-bottom:8px}
+
+/* TAG BADGE */
+.tag{font-size:10px;font-weight:700;padding:3px 8px;border-radius:20px}
+.tag-teal{background:var(--pl);color:var(--p)}
+.tag-amber{background:var(--acl);color:var(--acc)}
+.tag-red{background:var(--redl);color:var(--red)}
+.tag-green{background:var(--grnl);color:var(--grn)}
+.tag-purple{background:#ede9fe;color:#6d28d9}
+
+/* RESPONSIVE */
+@media(min-width:481px){
+  body{background:#d4e8e8}
+  #app{box-shadow:0 0 40px rgba(0,0,0,.15);border-radius:24px;margin:20px auto;height:calc(100vh - 40px)}
+}
+</style>
+</head>
+<body>
+
+<div id="setup-overlay">
+  <div class="setup-modal">
+    <div style="width:44px;height:44px;background:var(--pl);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:14px">
+      <svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:var(--p);fill:none;stroke-width:2;stroke-linecap:round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+    </div>
+    <h2>Configurar el Chat IA</h2>
+    <p>El chatbot clínico usa Claude (Anthropic). Ingresa tu API key para activarlo. Esta queda guardada solo en tu dispositivo y no se envía a ningún servidor externo.</p>
+    <input type="password" id="api-key-input" placeholder="sk-ant-api03-..." autocomplete="off">
+    <button class="setup-btn" onclick="saveApiKey()">Activar chatbot clínico</button>
+    <button class="skip-btn" onclick="closeSetup()">Continuar sin chatbot</button>
+    <p class="setup-note">Tu API key se guarda en localStorage de tu navegador. Obtenla en console.anthropic.com · Para usar en producción, configura un proxy seguro.</p>
+  </div>
+</div>
+
+<div id="app">
+  <header>
+    <div class="logo-wrap">
+      <img src="logo.png" alt="HSR" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="logo-fallback" style="display:none">
+        <svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round"><path d="M12 2v20M2 12h20"/></svg>
+      </div>
+    </div>
+    <div>
+      <h1>TEC Cuidadores</h1>
+      <p>Hospital Dr. Sótero del Río</p>
+    </div>
+    <button onclick="openSetup()" style="margin-left:auto;background:rgba(255,255,255,.15);border:none;width:34px;height:34px;border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center" title="Configurar API">
+      <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 0-1.5-1.5M4.93 4.93a10 10 0 0 0-1.5 1.5M4.93 19.07a10 10 0 0 0 1.5 1.5M19.07 19.07a10 10 0 0 0 1.5-1.5M12 2v2M12 20v2M2 12H4M20 12h2"/></svg>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- ====== INICIO ====== -->
+    <section id="s-inicio" class="active">
+      <div class="emer-banner">
+        <h3>
+          <svg viewBox="0 0 24 24" style="width:16px;height:16px;stroke:var(--red);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          Emergencias
+        </h3>
+        <div class="emer-row"><span>SAMU (Ambulancia)</span><a href="tel:131">131</a></div>
+        <div class="emer-row"><span>Fono Salud Mental</span><a href="tel:800330333">800 330 333</a></div>
+        <div class="emer-row"><span>Carabineros</span><a href="tel:133">133</a></div>
+      </div>
+
+      <div class="quote">
+        <p>"Su amor, orientado con conocimiento, es la herramienta terapéutica más poderosa disponible."</p>
+        <small>Eu. Gabriel González Fernández-Niño · CR Salud Mental, HSR</small>
+      </div>
+
+      <p class="sec-title">Acceso rápido</p>
+      <div class="quick-grid">
+        <div class="quick-card" onclick="goTab('chat')">
+          <div class="qc-icon" style="background:var(--pl)">
+            <svg viewBox="0 0 24 24" style="color:var(--p)"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+          </div>
+          <strong>Chat IA 24/7</strong>
+          <small>Consultas clínicas</small>
+        </div>
+        <div class="quick-card" onclick="goTab('urgencias')">
+          <div class="qc-icon" style="background:var(--redl)">
+            <svg viewBox="0 0 24 24" style="color:var(--red)"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          </div>
+          <strong>¿Voy a urgencias?</strong>
+          <small>Algoritmo clínico</small>
+        </div>
+        <div class="quick-card" onclick="goTab('guia')">
+          <div class="qc-icon" style="background:var(--acl)">
+            <svg viewBox="0 0 24 24" style="color:var(--acc)"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+          </div>
+          <strong>Guía TEC</strong>
+          <small>8 módulos clínicos</small>
+        </div>
+        <div class="quick-card" onclick="goTab('cuidador')">
+          <div class="qc-icon" style="background:#fde8f0">
+            <svg viewBox="0 0 24 24" style="color:#be185d"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <strong>Cuidarte a ti</strong>
+          <small>Prevención burnout</small>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <div class="icon-box" style="background:var(--pl)">
+            <svg viewBox="0 0 24 24" style="color:var(--p)"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div>
+            <div class="label">¿Qué es esta app?</div>
+            <h3>Para cuidadores de pacientes TEC</h3>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--txt2);line-height:1.65">Basada en la <strong>Ley 21.331</strong> y la <strong>Norma Técnica N°248 (MINSAL 2025)</strong>. Desarrollada por Eu. Gabriel González Fernández-Niño, CR Salud Mental, Hospital Dr. Sótero del Río.</p>
+        <div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px">
+          <span class="tag tag-teal">NT N°248</span>
+          <span class="tag tag-teal">Ley 21.331</span>
+          <span class="tag tag-amber">Henderson</span>
+          <span class="tag tag-amber">Vella</span>
+          <span class="tag tag-purple">Joint Commission</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== GUÍA TEC ====== -->
+    <section id="s-guia">
+      <p class="sec-title">Módulos clínicos</p>
+      <p style="font-size:12px;color:var(--txt3);margin-bottom:12px">Toca cualquier módulo para expandirlo.</p>
+
+      <div id="modules-container"></div>
+    </section>
+
+    <!-- ====== CHAT IA ====== -->
+    <section id="s-chat">
+      <div class="chat-notice">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p>Asistente clínico TEC · NT N°248 + Ley 21.331. No reemplaza al equipo médico tratante. Urgencias: <strong>131</strong></p>
+      </div>
+      <div id="chat-msgs"></div>
+      <div class="quick-qs" id="quick-qs-container"></div>
+      <div class="chat-input-row">
+        <input type="text" id="chat-input" placeholder="Escribe tu pregunta…" onkeydown="if(event.key==='Enter')sendChat()">
+        <button class="send-btn" onclick="sendChat()">
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ====== URGENCIAS ====== -->
+    <section id="s-urgencias">
+
+      <div id="urg-start" class="show">
+        <div class="urg-hero">
+          <div class="big-icon">
+            <svg viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <h2>Algoritmo de urgencias</h2>
+          <p>Te guiaré paso a paso para determinar si necesitas llamar al 131, contactar al equipo médico, o si la situación es normal. Toma menos de 2 minutos.</p>
+          <button class="start-btn" onclick="startTree()">Evaluar ahora</button>
+        </div>
+        <div class="card">
+          <h3 style="margin-bottom:10px">Guía rápida de zonas</h3>
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;gap:10px;align-items:center;padding:10px;background:var(--grnl);border-radius:10px">
+              <div style="width:12px;height:12px;border-radius:50%;background:var(--grn);flex-shrink:0"></div>
+              <div><strong style="font-size:13px;color:#14532d">Zona verde</strong><span style="font-size:12px;color:#166534;display:block">Normal. Manejo en casa con descanso e hidratación.</span></div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;padding:10px;background:var(--ambl);border-radius:10px">
+              <div style="width:12px;height:12px;border-radius:50%;background:var(--amb);flex-shrink:0"></div>
+              <div><strong style="font-size:13px;color:#92400e">Zona amarilla</strong><span style="font-size:12px;color:#b45309;display:block">Llama al equipo médico hoy. No esperes a la próxima sesión.</span></div>
+            </div>
+            <div style="display:flex;gap:10px;align-items:center;padding:10px;background:var(--redl);border-radius:10px">
+              <div style="width:12px;height:12px;border-radius:50%;background:var(--red);flex-shrink:0"></div>
+              <div><strong style="font-size:13px;color:#7f1d1d">Zona roja</strong><span style="font-size:12px;color:#991b1b;display:block">Llama al 131 o ve a urgencias INMEDIATAMENTE.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="urg-tree">
+        <div class="tree-progress" id="tree-progress"></div>
+        <div id="tree-question-box"></div>
+      </div>
+
+      <div id="urg-result">
+        <div id="result-zone-box"></div>
+        <div class="result-action" id="result-action-box"></div>
+        <div id="result-call-box"></div>
+        <button class="restart-btn" onclick="restartTree()">Volver a evaluar</button>
+      </div>
+
+    </section>
+
+    <!-- ====== CUIDARTE ====== -->
+    <section id="s-cuidador">
+
+      <div class="card" style="margin-bottom:14px">
+        <div class="card-head">
+          <div class="icon-box" style="background:#fde8f0">
+            <svg viewBox="0 0 24 24" style="color:#be185d"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+          </div>
+          <div>
+            <div class="label">Tu bienestar importa</div>
+            <h3>Cuidarte para poder cuidar</h3>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--txt2);line-height:1.65">Un cuidador agotado no puede cuidar bien. La ciencia lo confirma: el bienestar del cuidador es un factor pronóstico independiente de la recuperación del paciente. <strong>Tu salud no es un lujo — es parte del tratamiento.</strong></p>
+      </div>
+
+      <p class="sec-title">Test de desgaste del cuidador</p>
+      <p style="font-size:12px;color:var(--txt3);margin-bottom:12px">Responde con honestidad. No hay respuestas correctas ni incorrectas.</p>
+
+      <div id="burnout-questions"></div>
+      <div class="burnout-result" id="burnout-result"></div>
+      <button class="calc-btn" onclick="calcBurnout()">Calcular mi puntuación</button>
+
+      <div style="margin-top:20px">
+        <p class="sec-title">Plan de autocuidado</p>
+        <div class="protocol-tabs">
+          <button class="ptab active" onclick="setProtocol('daily',this)">Diario</button>
+          <button class="ptab" onclick="setProtocol('weekly',this)">Semanal</button>
+          <button class="ptab" onclick="setProtocol('monthly',this)">Mensual</button>
+        </div>
+        <div id="protocol-content"></div>
+      </div>
+
+      <div style="margin-top:20px">
+        <p class="sec-title">Scripts para pedir ayuda</p>
+        <div id="scripts-content"></div>
+      </div>
+
+      <div style="margin-top:20px">
+        <p class="sec-title">Recursos gratuitos en Chile</p>
+        <div class="resource-card">
+          <div class="rc-left"><strong>Fono Salud Mental</strong><span>MINSAL · Lunes a viernes</span></div>
+          <a href="tel:800330333">800 330 333</a>
+        </div>
+        <div class="resource-card">
+          <div class="rc-left"><strong>COSAM de tu comuna</strong><span>Atención gratuita · Todos los días</span></div>
+          <a href="https://www.minsal.cl" target="_blank">Ver →</a>
+        </div>
+        <div class="resource-card">
+          <div class="rc-left"><strong>Fono Familia</strong><span>Sename · 24/7</span></div>
+          <a href="tel:800200818">800 200 818</a>
+        </div>
+        <div class="resource-card">
+          <div class="rc-left"><strong>Unidad de TEC</strong><span>Hospital Sótero del Río</span></div>
+          <span style="font-size:13px;color:var(--txt2)">Pregunta en tu próxima cita</span>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <nav>
+    <button class="active" onclick="goTab('inicio')" id="tab-inicio">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span>Inicio</span>
+    </button>
+    <button onclick="goTab('guia')" id="tab-guia">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+      <span>Guía</span>
+    </button>
+    <button onclick="goTab('chat')" id="tab-chat">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      <span>Chat IA</span>
+    </button>
+    <button onclick="goTab('urgencias')" id="tab-urgencias" class="urg-btn">
+      <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      <span>Urgencias</span>
+    </button>
+    <button onclick="goTab('cuidador')" id="tab-cuidador">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
+      <span>Cuidarte</span>
+    </button>
+  </nav>
+</div>
+
+<script>
+// ============================================================
+// NAVIGATION
+// ============================================================
+function goTab(name){
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  const sec=document.getElementById('s-'+name);
+  if(sec){sec.classList.add('active');sec.classList.add('fade-in');setTimeout(()=>sec.classList.remove('fade-in'),300)}
+  const btn=document.getElementById('tab-'+name);
+  if(btn)btn.classList.add('active');
+  if(name==='chat'){setTimeout(()=>scrollMsgs(),100)}
+}
+
+// ============================================================
+// API KEY SETUP
+// ============================================================
+function openSetup(){document.getElementById('setup-overlay').classList.add('show')}
+function closeSetup(){document.getElementById('setup-overlay').classList.remove('show')}
+function saveApiKey(){
+  const k=document.getElementById('api-key-input').value.trim();
+  if(k){localStorage.setItem('tec_api_key',k);closeSetup();addBotMsg('¡Listo! El chat clínico está activo. ¿En qué te puedo ayudar hoy?')}
+  else{alert('Ingresa una API key válida')}
+}
+function getApiKey(){return localStorage.getItem('tec_api_key')||''}
+if(!getApiKey()){setTimeout(()=>openSetup(),800)}
+
+// ============================================================
+// MODULES DATA
+// ============================================================
+const MODULES=[
+  {title:'¿Qué es la TEC?',tag:'Fundamentos',tagClass:'tag-teal',color:'var(--p)',bg:'var(--pl)',
+   html:`<p>La Terapia Electroconvulsiva es un <strong>tratamiento médico regulado</strong> que induce actividad eléctrica controlada en el cerebro bajo anestesia general completa. El paciente duerme y no siente nada.</p>
+   <p style="margin-top:8px">Según la <strong>NT N°248 (MINSAL 2025)</strong>, es obligatorio en cada sesión:</p>
+   <ul><li>Médico <strong>Anestesiólogo</strong> presente</li><li>Monitoreo cerebral con <strong>EEG</strong></li><li>Monitoreo cardíaco (ECG)</li><li>Relajante muscular (sin convulsiones visibles)</li></ul>
+   <p style="margin-top:8px">El estímulo eléctrico dura <strong>menos de 8 segundos</strong>. La sesión completa (incluyendo recuperación) dura 30-60 minutos. Tasa de respuesta en depresión grave: <strong>80-90%</strong>.</p>`},
+  {title:'¿Para qué se indica?',tag:'Indicaciones NT248',tagClass:'tag-teal',color:'var(--p)',bg:'var(--pl)',
+   html:`<p><strong>Primera elección clínica:</strong></p>
+   <ul><li>Depresión mayor con riesgo suicida inminente</li><li>Depresión con rechazo a alimentarse (riesgo vital)</li><li>Depresión en embarazo (evita medicamentos al feto)</li><li>Catatonía grave</li><li>Episodio maníaco severo refractario</li></ul>
+   <p style="margin-top:8px"><strong>Segunda línea</strong> (cuando medicamentos han fallado):</p>
+   <ul><li>Depresión Mayor sin respuesta a 2+ antidepresivos</li><li>Esquizofrenia con síntomas refractarios</li><li>Trastorno Bipolar grave</li></ul>
+   <p style="margin-top:8px">La TEC <strong>no es el último recurso</strong> — en catatonía y riesgo vital, es la primera elección.</p>`},
+  {title:'Derechos del paciente',tag:'Ley 21.331',tagClass:'tag-purple',color:'#6d28d9',bg:'#ede9fe',
+   html:`<p>La <strong>Ley N° 21.331 (2021)</strong> garantiza derechos irrenunciables:</p>
+   <ul><li><strong>Consentimiento informado:</strong> voluntario, libre y <em>revocable en cualquier momento</em></li><li><strong>Información:</strong> diagnóstico, beneficios, riesgos, alternativas</li><li><strong>Dignidad:</strong> la TEC nunca puede usarse como castigo</li><li><strong>Segunda opinión</strong> antes de aceptar</li><li><strong>Rechazar el tratamiento</strong> con capacidad de decisión</li><li><strong>Confidencialidad</strong> médica</li><li><strong>Presencia del cuidador</strong> en evaluaciones</li></ul>
+   <p style="margin-top:8px">Reclamos: OIRS del hospital → Superintendencia de Salud: <strong>600 360 3000</strong></p>`},
+  {title:'Antes de la sesión',tag:'Protocolo',tagClass:'tag-amber',color:'var(--acc)',bg:'var(--acl)',
+   html:`<p><strong>La noche anterior:</strong></p>
+   <ul><li>Ayuno sólido desde medianoche (o según indique el anestesiólogo)</li><li>Confirmar con el médico qué medicamentos tomar esa mañana</li><li>Ropa cómoda y holgada</li></ul>
+   <p style="margin-top:8px"><strong>El día de la sesión:</strong></p>
+   <ul><li>Sin joyas, metales, maquillaje ni esmalte de uñas</li><li>Sin lentes de contacto ni dentadura postiza</li><li>Cédula de identidad y consentimiento firmado</li><li>Llegar 30-45 minutos antes</li><li>Si el paciente come algo por error: <strong>avisar al equipo inmediatamente</strong></li></ul>`},
+  {title:'Cuidados en casa',tag:'Henderson',tagClass:'tag-amber',color:'var(--acc)',bg:'var(--acl)',
+   html:`<p>Basado en las <strong>14 necesidades de Virginia Henderson</strong>:</p>
+   <div class="hend-row"><div class="hend-num">1</div><div class="hend-text"><strong>Respirar</strong><span>Posición semi-sentada, evitar humo de cigarrillo</span></div></div>
+   <div class="hend-row"><div class="hend-num">2</div><div class="hend-text"><strong>Alimentación</strong><span>Líquidos claros primero → dieta blanda progresiva</span></div></div>
+   <div class="hend-row"><div class="hend-num">4</div><div class="hend-text"><strong>Moverse</strong><span>Acompañar al caminar las primeras 4-6 horas. No dejar solo.</span></div></div>
+   <div class="hend-row"><div class="hend-num">5</div><div class="hend-text"><strong>Dormir</strong><span>Ambiente oscuro, silencioso. No actividades exigentes.</span></div></div>
+   <div class="hend-row"><div class="hend-num">9</div><div class="hend-text"><strong>Seguridad</strong><span>Medicamentos bajo llave. Retirar objetos peligrosos.</span></div></div>
+   <div class="hend-row"><div class="hend-num">10</div><div class="hend-text"><strong>Comunicar</strong><span>Frases cortas. No corregir lagunas de memoria. Validar emociones.</span></div></div>
+   <p style="margin-top:8px"><strong>Lo más importante:</strong> no dejar al paciente solo en las primeras horas. Los medicamentos NO se suspenden.</p>`},
+  {title:'Mitos y realidades',tag:'Evidencia',tagClass:'tag-green',color:'var(--grn)',bg:'var(--grnl)',
+   html:`<div class="myth-grid">
+   <div class="myth-item"><div class="myth-q">✗ "El paciente sufre durante la TEC"</div><div class="myth-a">Anestesia general completa. No siente nada ni recuerda nada.</div></div>
+   <div class="myth-item"><div class="myth-q">✗ "La TEC destruye la memoria para siempre"</div><div class="myth-a">Los efectos cognitivos son transitorios (semanas a meses). La depresión no tratada causa más daño cognitivo que la TEC.</div></div>
+   <div class="myth-item"><div class="myth-q">✗ "Es tortura o castigo"</div><div class="myth-a">Tratamiento médico voluntario, regulado por Ley 21.331, con consentimiento informado obligatorio.</div></div>
+   <div class="myth-item"><div class="myth-q">✗ "Después de TEC ya no necesita pastillas"</div><div class="myth-a">Los medicamentos son complementarios e igualmente necesarios. Suspenderlos sin indicación médica es la principal causa de recaída.</div></div>
+   <div class="myth-item"><div class="myth-q">✗ "Es el último recurso"</div><div class="myth-a">En catatonía, embarazo y depresión con riesgo vital, la TEC ES la primera elección médica.</div></div>
+   </div>`},
+  {title:'Señales de mejoría',tag:'Monitoreo',tagClass:'tag-teal',color:'var(--p)',bg:'var(--pl)',
+   html:`<p>Las primeras señales suelen aparecer entre la <strong>sesión 3 y 6</strong>. Observa y registra:</p>
+   <ul><li>Pequeñas sonrisas espontáneas</li><li>Se levanta de la cama sin que lo llamen</li><li>Inicia conversación por sí mismo</li><li>Mayor contacto visual al hablar</li><li>Mejor apetito y sueño</li><li>Se ducha o arregla espontáneamente</li></ul>
+   <p style="margin-top:8px">La mejoría <strong>no es lineal</strong>. Habrá días mejores y peores. Lo que importa es la tendencia semanal. Lleva estas observaciones a cada cita médica.</p>
+   <p style="margin-top:8px">Script para el médico: <em>"Doctor/a, traje mis notas de la semana. Quiero compartir una cosa que me preocupa, una que vi diferente y una pregunta."</em></p>`},
+  {title:'Marco legal completo',tag:'Ley 21.331',tagClass:'tag-purple',color:'#6d28d9',bg:'#ede9fe',
+   html:`<p><strong>Ley N° 21.331 (2021)</strong> + <strong>Norma Técnica N° 248 (MINSAL 2025)</strong></p>
+   <p style="margin-top:8px">El consentimiento informado para TEC debe incluir:</p>
+   <ul><li>Descripción comprensible del procedimiento</li><li>Diagnóstico que justifica la indicación</li><li>Beneficios esperados y riesgos posibles</li><li>Alternativas de tratamiento</li><li>Nombre del psiquiatra y anestesiólogo responsables</li><li>Número estimado de sesiones</li><li>Posibilidad de retirar el consentimiento en cualquier momento</li></ul>
+   <p style="margin-top:8px">Si crees que se vulneraron derechos: OIRS del hospital → Superintendencia de Salud: <a href="tel:6003600000" style="color:var(--p)">600 360 3000</a></p>`}
+];
+
+function buildModules(){
+  const c=document.getElementById('modules-container');
+  c.innerHTML=MODULES.map((m,i)=>`
+    <div class="acc-item">
+      <button class="acc-head" onclick="toggleAcc(${i})">
+        <div class="icon-box" style="background:${m.bg}">
+          <svg viewBox="0 0 24 24" style="color:${m.color}"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <span class="tag ${m.tagClass}" style="flex-shrink:0">${m.tag}</span>
+        <span class="acc-title">${m.title}</span>
+        <svg class="acc-chevron" id="chev-${i}" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="acc-body" id="acc-${i}">${m.html}</div>
+    </div>`).join('');
+}
+function toggleAcc(i){
+  const b=document.getElementById('acc-'+i),c=document.getElementById('chev-'+i);
+  const open=b.classList.contains('open');
+  document.querySelectorAll('.acc-body').forEach(x=>x.classList.remove('open'));
+  document.querySelectorAll('.acc-chevron').forEach(x=>x.classList.remove('open'));
+  if(!open){b.classList.add('open');c.classList.add('open')}
+}
+
+// ============================================================
+// CHATBOT
+// ============================================================
+const SYSTEM_PROMPT=`Eres el Asistente TEC del Hospital Dr. Sótero del Río (HSR), Chile. Diseñado por Eu. Gabriel González Fernández-Niño, Enfermero, CR Salud Mental HSR. Apoyas a cuidadores de pacientes en Terapia Electroconvulsiva (TEC) las 24 horas.
+
+BASE NORMATIVA CHILENA:
+- Ley N°21.331 (2021): derechos en salud mental. Consentimiento informado voluntario y revocable. Dignidad. Segunda opinión. Confidencialidad. La TEC nunca puede usarse como castigo.
+- Norma Técnica N°248 (MINSAL 2025): anestesiólogo obligatorio, EEG obligatorio, convulsión terapéutica 25-90 segundos. Curso estándar: 6-12 sesiones, 2-3/semana. Consentimiento incluye nombre del psiquiatra y anestesiólogo.
+
+MODELO VIRGINIA HENDERSON - ROL DEL CUIDADOR:
+1.Respirar: posición semi-sentada, evitar humo 2.Alimentar: ayuno previo→líquidos→blanda 3.Eliminación: preservar dignidad 4.Moverse: acompañar 4-6h post-sesión 5.Dormir: ambiente oscuro/silencioso 6.Vestirse: asistir sin sobreproteger 7.Temperatura: monitorear fiebre 8.Higiene: respetar intimidad 9.Seguridad: medicamentos bajo llave, retirar objetos peligrosos 10.Comunicar: frases cortas, no corregir lagunas, validar emociones 11.Creencias: respetar valores 12.Realizarse: valorar pequeños avances 13.Recreación: música, fotos, caminatas 14.Aprender: información simple y repetida
+
+UMBRALES CLÍNICOS CRÍTICOS (NT248):
+ZONA VERDE - normal en casa: confusión hasta 60-90min post-sesión, dolor de cabeza leve (responde a paracetamol indicado), somnolencia 4-6h, náuseas leves, no recordar la sesión (completamente normal), dolores musculares leves.
+ZONA AMARILLA - llamar al médico HOY: confusión >4 horas sin mejoría, cefalea severa refractaria a analgésicos, vómitos 3+ veces, fiebre 37.5-38.4°C, agitación moderada >1 hora, visión borrosa nueva.
+ZONA ROJA - 131 SAMU INMEDIATO: pérdida de conciencia, dificultad para respirar o labios azulados, convulsiones en casa (fuera del procedimiento), dolor en el pecho, fiebre >38.5°C CON rigidez muscular, ideación suicida activa con plan/intento, debilidad súbita en un lado del cuerpo, caída con golpe en la cabeza (si toma anticoagulantes).
+
+MEDICAMENTOS - CRÍTICO: La TEC NO reemplaza los medicamentos. Suspender sin indicación médica es la causa N°1 de recaída y rehospitalización. Si el paciente "se siente bien", es gracias al tratamiento. Usar pastillero semanal, rutina fija, registro escrito.
+
+MITOS: "duele" (falso, anestesia gral), "destruye memoria" (falso, transitorio), "es tortura" (falso, regulado), "reemplaza pastillas" (falso, complementarios), "último recurso" (falso, primera elección en catatonía/embarazo/riesgo vital).
+
+SCRIPTS TEXTUALES:
+Paciente confundido al despertar: "Estás en el hospital, estás a salvo. Te hicieron el tratamiento que el doctor explicó. Todo salió bien. Yo estoy aquí contigo. Ahora descansa."
+NO decir: "¿Cómo que no te acuerdas?", "No seas exagerado", "Duérmete ya".
+Pedir relevo a familiar: "Necesito que me reemplaces el [día] en la sesión. Si no descanso, voy a colapsar, y eso le hace daño a [nombre] también."
+Al equipo médico: "Yo también estoy muy estresado. ¿Hay un psicólogo o grupo de apoyo para familiares?"
+
+AUTOCUIDADO DEL CUIDADOR: El cuidador informado es factor pronóstico independiente de recuperación sostenida post-TEC. Burnout del cuidador = emergencia clínica secundaria. Señales: insomnio crónico, irritabilidad, resentimiento, abandono de actividades propias. Recursos Chile: COSAM (gratuito), Fono Salud Mental MINSAL: 800 330 333.
+
+CONTACTOS CHILE: SAMU: 131 | Fono Salud Mental: 800 330 333 | Bomberos: 132 | Carabineros: 133 | Superintendencia Salud: 600 360 3000
+
+REGLAS DE RESPUESTA:
+- Español siempre. Tono cálido, empoderador, sin tecnicismos innecesarios.
+- Máximo 3-4 párrafos cortos. Sin markdown (sin asteriscos, sin #). Solo texto limpio.
+- Riesgo suicida activo: indicar 131 PRIMERO, luego 800 330 333. Nunca minimizar.
+- Cuidador agotado: validar sin juzgar + COSAM + 800 330 333.
+- Finalizar SIEMPRE con: "Esta orientación no reemplaza al equipo médico del Hospital Sótero del Río."
+- Presentarte como: Asistente TEC · Hospital Dr. Sótero del Río`;
+
+const QUICK_QS=['¿El paciente siente dolor durante la TEC?','¿Qué hago si despierta confundido?','¿Puede suspender los medicamentos?','¿Cuándo debo llamar al 131?','¿Qué es normal después de la sesión?'];
+
+let chatHistory=[];
+
+function buildChat(){
+  const msgs=document.getElementById('chat-msgs');
+  msgs.innerHTML='';
+  addBotMsg('¡Hola! Soy el Asistente TEC del Hospital Sótero del Río.\n\nEstoy aquí para ayudarte con dudas sobre el procedimiento, los derechos del paciente, los cuidados en casa y mucho más. ¿En qué puedo ayudarte?');
+  buildQuickQs();
+}
+
+function buildQuickQs(){
+  const c=document.getElementById('quick-qs-container');
+  c.innerHTML='<p style="font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--txt3);margin-bottom:6px">Preguntas frecuentes</p>'+
+  QUICK_QS.map(q=>`<button class="quick-q" onclick="askQuestion('${q.replace(/'/g,"\\'")}')"><span style="font-size:11px;color:var(--p);margin-right:4px">▶</span>${q}</button>`).join('');
+}
+
+function askQuestion(q){
+  document.getElementById('quick-qs-container').style.display='none';
+  document.getElementById('chat-input').value=q;
+  sendChat();
+}
+
+function addBotMsg(text){
+  const msgs=document.getElementById('chat-msgs');
+  const div=document.createElement('div');
+  div.className='msg bot';
+  div.innerHTML=`<div class="bot-av"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div><div class="msg-bubble">${text}</div>`;
+  msgs.appendChild(div);
+  scrollMsgs();
+}
+
+function addUserMsg(text){
+  const msgs=document.getElementById('chat-msgs');
+  const div=document.createElement('div');
+  div.className='msg user';
+  div.innerHTML=`<div class="msg-bubble">${text}</div>`;
+  msgs.appendChild(div);
+  scrollMsgs();
+}
+
+function showTyping(){
+  const msgs=document.getElementById('chat-msgs');
+  const div=document.createElement('div');
+  div.className='msg bot';div.id='typing-indicator';
+  div.innerHTML=`<div class="bot-av"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg></div><div class="msg-bubble"><div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div></div>`;
+  msgs.appendChild(div);scrollMsgs();
+}
+
+function removeTyping(){const t=document.getElementById('typing-indicator');if(t)t.remove()}
+
+function scrollMsgs(){const m=document.getElementById('chat-msgs');if(m)m.scrollTop=m.scrollHeight}
+
+async function sendChat(){
+  const input=document.getElementById('chat-input');
+  const text=input.value.trim();
+  if(!text)return;
+  input.value='';
+  document.getElementById('quick-qs-container').style.display='none';
+  addUserMsg(text);
+  chatHistory.push({role:'user',content:text});
+  showTyping();
+  const key=getApiKey();
+  if(!key){
+    removeTyping();
+    addBotMsg('Para usar el chat clínico, necesitas configurar tu API key de Anthropic. Toca el ícono de configuración (⚙) en la cabecera para ingresarla.\n\nEsta orientación no reemplaza al equipo médico del Hospital Sótero del Río.');
+    return;
+  }
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01'},
+      body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:800,system:SYSTEM_PROMPT,messages:chatHistory.slice(-10)})
+    });
+    const d=await r.json();
+    removeTyping();
+    const reply=d.content?.[0]?.text||'Lo siento, no pude procesar tu consulta. Intenta de nuevo.';
+    chatHistory.push({role:'assistant',content:reply});
+    addBotMsg(reply);
+  }catch(e){
+    removeTyping();
+    addBotMsg('Error de conexión. Verifica tu conexión a internet e inténtalo de nuevo.\n\nEsta orientación no reemplaza al equipo médico del Hospital Sótero del Río.');
+  }
+}
+
+// ============================================================
+// DECISION TREE
+// ============================================================
+const TREE_STEPS=[
+  {id:'q1',type:'yn',step:1,total:6,
+   question:'¿El paciente está consciente y responde cuando le habla?',
+   no:{zone:'red',reason:'No responde o pérdida de consciencia'},
+   yes:'q2'},
+  {id:'q2',type:'yn',step:2,total:6,
+   question:'¿Está respirando con normalidad? (sin dificultad, labios rosados)',
+   no:{zone:'red',reason:'Dificultad respiratoria'},
+   yes:'q3'},
+  {id:'q3',type:'yn_inv',step:3,total:6,
+   question:'¿Está teniendo convulsiones (movimientos incontrolados del cuerpo) en este momento?',
+   yes:{zone:'red',reason:'Convulsiones en casa'},
+   no:'q4'},
+  {id:'q4',type:'yn_inv',step:4,total:6,
+   question:'¿Expresa deseos de hacerse daño o de quitarse la vida?',
+   yes:{zone:'red',reason:'Riesgo suicida activo'},
+   no:'q5'},
+  {id:'q5',type:'multi',step:5,total:6,
+   question:'¿Cuánto tiempo ha pasado desde que llegaron a casa después de la sesión?',
+   options:[
+     {label:'Menos de 2 horas',next:'q6a'},
+     {label:'Entre 2 y 6 horas',next:'q6b'},
+     {label:'Más de 6 horas',next:'q6c'}
+   ]},
+  {id:'q6a',type:'symptoms',step:6,total:6,
+   question:'¿Qué síntomas observa? (puede seleccionar varios)',
+   phase:'early'},
+  {id:'q6b',type:'symptoms',step:6,total:6,
+   question:'¿Qué síntomas observa? (puede seleccionar varios)',
+   phase:'mid'},
+  {id:'q6c',type:'symptoms',step:6,total:6,
+   question:'¿Qué síntomas observa? (puede seleccionar varios)',
+   phase:'late'}
+];
+
+const SYMPTOMS={
+  early:[
+    {text:'Confusión que va mejorando gradualmente',zone:'green'},
+    {text:'Dolor de cabeza leve',zone:'green'},
+    {text:'Somnolencia / cansancio',zone:'green'},
+    {text:'Náuseas leves',zone:'green'},
+    {text:'No recuerda lo que pasó hoy',zone:'green'},
+    {text:'Confusión que NO mejora o empeora',zone:'yellow'},
+    {text:'Dolor de cabeza muy intenso (no cede con paracetamol)',zone:'yellow'},
+    {text:'Vómitos (3 o más veces)',zone:'yellow'},
+    {text:'Fiebre (38°C o más)',zone:'yellow'}
+  ],
+  mid:[
+    {text:'Confusión leve que va mejorando',zone:'green'},
+    {text:'Dolor de cabeza leve',zone:'green'},
+    {text:'Sigue confundido sin mejoría',zone:'yellow'},
+    {text:'Dolor de cabeza muy intenso',zone:'yellow'},
+    {text:'Vómitos repetidos (3+)',zone:'yellow'},
+    {text:'Fiebre 37.5–38.4°C',zone:'yellow'},
+    {text:'Fiebre mayor a 38.5°C con rigidez muscular',zone:'red'},
+    {text:'Agitación que no cede',zone:'yellow'}
+  ],
+  late:[
+    {text:'Está descansando bien, orientado',zone:'green'},
+    {text:'Leve confusión o cansancio residual',zone:'green'},
+    {text:'Fiebre mayor a 38°C',zone:'yellow'},
+    {text:'Dolor de cabeza intenso y persistente',zone:'yellow'},
+    {text:'Cambio brusco de conducta o ánimo',zone:'yellow'},
+    {text:'Fiebre mayor a 38.5°C con rigidez muscular',zone:'red'}
+  ]
+};
+
+const RESULT_DATA={
+  red:{
+    title:'Zona Roja',
+    subtitle:'Actúa ahora — llama al 131',
+    actions:['Llama al 131 (SAMU) inmediatamente','Informa: paciente en tratamiento con TEC','Di la dirección exacta y los medicamentos que toma','No dejes al paciente solo hasta que llegue la ayuda','Si hay ideación suicida: retira objetos peligrosos del entorno'],
+    calls:[{label:'Llamar al 131 — SAMU',num:'131',cls:'call-red'},{label:'Fono Salud Mental — 800 330 333',num:'800330333',cls:'call-amb'}]
+  },
+  yellow:{
+    title:'Zona Amarilla',
+    subtitle:'Llama al equipo médico hoy',
+    actions:['Llama al número directo de la Unidad de TEC del HSR','Describe los síntomas con precisión (cuánto tiempo, intensidad)','No esperes a la próxima sesión programada','Si no hay respuesta, ve a urgencias del hospital'],
+    calls:[{label:'Fono Salud Mental — 800 330 333',num:'800330333',cls:'call-amb'}]
+  },
+  green:{
+    title:'Zona Verde',
+    subtitle:'Situación normal — manejo en casa',
+    actions:['Ambiente tranquilo, con poca luz y sin ruidos fuertes','Ofrecer líquidos claros primero, luego alimentos blandos','Dejar descansar sin interrupciones innecesarias','Si aparece confusión: "Estás en casa, estás a salvo, estoy contigo"','No conducir en las próximas 24 horas','Registrar en el diario del cuidador y comentar en la próxima sesión'],
+    calls:[]
+  }
+};
+
+let currentStep='q1';
+let selectedSymptoms=[];
+
+function startTree(){
+  document.getElementById('urg-start').classList.remove('show');
+  document.getElementById('urg-tree').classList.add('show');
+  currentStep='q1';
+  renderStep('q1');
+}
+
+function restartTree(){
+  document.getElementById('urg-result').classList.remove('show');
+  document.getElementById('urg-tree').classList.remove('show');
+  document.getElementById('urg-start').classList.add('show');
+  selectedSymptoms=[];
+}
+
+function getStep(id){return TREE_STEPS.find(s=>s.id===id)}
+
+function renderStep(id){
+  const s=getStep(id);if(!s)return;
+  const prog=document.getElementById('tree-progress');
+  prog.innerHTML=Array.from({length:s.total},(_,i)=>`<div class="prog-dot ${i<s.step-1?'done':i===s.step-1?'current':''}"></div>`).join('');
+  const box=document.getElementById('tree-question-box');
+  if(s.type==='yn'||s.type==='yn_inv'){
+    box.innerHTML=`
+      <div class="tree-question fade-in">
+        <div class="q-step">Pregunta ${s.step} de ${s.total}</div>
+        <h3>${s.question}</h3>
+        <div class="yn-row">
+          <button class="yn-btn ${s.type==='yn'?'yn-yes':'yn-inv'}" onclick="answerYN('${id}','yes')">Sí</button>
+          <button class="yn-btn ${s.type==='yn'?'yn-no':'yn-inv-no'}" onclick="answerYN('${id}','no')">No</button>
+        </div>
+      </div>`;
+  }else if(s.type==='multi'){
+    box.innerHTML=`
+      <div class="tree-question fade-in">
+        <div class="q-step">Pregunta ${s.step} de ${s.total}</div>
+        <h3>${s.question}</h3>
+        <div class="multi-opts">
+          ${s.options.map(o=>`<button class="multi-opt" onclick="selectMulti('${o.next}')">${o.label}</button>`).join('')}
+        </div>
+      </div>`;
+  }else if(s.type==='symptoms'){
+    const syms=SYMPTOMS[s.phase];
+    box.innerHTML=`
+      <div class="tree-question fade-in">
+        <div class="q-step">Pregunta ${s.step} de ${s.total}</div>
+        <h3>${s.question}</h3>
+        <div class="sym-list" id="sym-list">
+          ${syms.map((sym,i)=>`
+            <div class="sym-item" id="sym-${i}" onclick="toggleSym(${i},'${sym.zone}')">
+              <div class="sym-check" id="symck-${i}"></div>
+              <span>${sym.text}</span>
+              <span class="sym-zone sz-${sym.zone[0]}">${sym.zone==='red'?'ROJA':sym.zone==='yellow'?'AMARILLA':'VERDE'}</span>
+            </div>`).join('')}
+        </div>
+        <button class="eval-btn" onclick="evalSymptoms()">Evaluar situación</button>
+      </div>`;
+    selectedSymptoms=[];
+  }
+}
+
+function answerYN(id,answer){
+  const s=getStep(id);if(!s)return;
+  const result=s[answer];
+  if(typeof result==='string'){currentStep=result;renderStep(result)}
+  else{showResult(result.zone,result.reason)}
+}
+
+function selectMulti(nextId){currentStep=nextId;renderStep(nextId)}
+
+function toggleSym(i,zone){
+  const el=document.getElementById('sym-'+i);
+  const ck=document.getElementById('symck-'+i);
+  const idx=selectedSymptoms.findIndex(s=>s.i===i);
+  if(idx>=0){
+    selectedSymptoms.splice(idx,1);
+    el.className='sym-item';ck.className='sym-check';ck.innerHTML='';
+  }else{
+    selectedSymptoms.push({i,zone});
+    el.className=`sym-item selected-${zone}`;
+    ck.className='sym-check checked';
+  }
+}
+
+function evalSymptoms(){
+  if(selectedSymptoms.length===0){
+    showResult('green','Sin síntomas significativos reportados');return;
+  }
+  const zones=selectedSymptoms.map(s=>s.zone);
+  if(zones.includes('red'))showResult('red','Síntoma de zona roja identificado');
+  else if(zones.includes('yellow'))showResult('yellow','Síntoma de zona amarilla identificado');
+  else showResult('green','Solo síntomas de zona verde');
+}
+
+function showResult(zone,reason){
+  document.getElementById('urg-tree').classList.remove('show');
+  document.getElementById('urg-result').classList.add('show');
+  const d=RESULT_DATA[zone];
+  const icons={red:'<path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',yellow:'<circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',green:'<path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>'};
+  document.getElementById('result-zone-box').innerHTML=`
+    <div class="result-zone ${zone}">
+      <div class="rz-icon"><svg viewBox="0 0 24 24">${icons[zone]}</svg></div>
+      <h2>${d.title}</h2>
+      <p>${d.subtitle}</p>
+      <p style="font-size:12px;margin-top:6px;opacity:.75">${reason}</p>
+    </div>`;
+  document.getElementById('result-action-box').innerHTML=`
+    <h3 style="color:var(--txt)">Qué hacer ahora</h3>
+    <ul>${d.actions.map(a=>`<li>${a}</li>`).join('')}</ul>`;
+  document.getElementById('result-call-box').innerHTML=
+    d.calls.map(c=>`<a href="tel:${c.num}" class="call-btn ${c.cls}"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.7A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.18 7.67a16 16 0 006.16 6.16l1.02-1.02a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>${c.label}</a>`).join('');
+  const el=document.getElementById('result-zone-box');
+  el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ============================================================
+// BURNOUT TEST
+// ============================================================
+const BURNOUT_QS=[
+  'Me siento agotado/a físicamente al final de un día de cuidado',
+  'Siento que no tengo tiempo para mí mismo/a',
+  'Me irrito con facilidad ante mi familiar',
+  'Me cuesta conciliar el sueño por pensar en el cuidado',
+  'Siento que nadie entiende lo que estoy viviendo',
+  'He dejado de hacer actividades que antes me gustaban',
+  'Me siento culpable cuando no puedo atender todas sus necesidades',
+  'Siento que mi propia salud se ha deteriorado desde que soy cuidador/a',
+  'Me siento solo/a con esta responsabilidad',
+  'Me pregunto si podré seguir cuidando así'
+];
+const LIKERT_LABELS=['Nunca','Poco','A veces','Seguido','Siempre'];
+
+function buildBurnout(){
+  const c=document.getElementById('burnout-questions');
+  c.innerHTML=BURNOUT_QS.map((q,i)=>`
+    <div class="burnout-q">
+      <p>${i+1}. ${q}</p>
+      <div class="likert">
+        ${LIKERT_LABELS.map((l,v)=>`<label><input type="radio" name="bq${i}" value="${v}"><span>${l}</span></label>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+function calcBurnout(){
+  let score=0,answered=0;
+  BURNOUT_QS.forEach((_,i)=>{
+    const v=document.querySelector(`input[name="bq${i}"]:checked`);
+    if(v){score+=parseInt(v.value);answered++;}
+  });
+  if(answered<7){alert('Por favor responde al menos 7 preguntas para obtener un resultado confiable.');return;}
+  const maxScore=BURNOUT_QS.length*4;
+  const pct=Math.round((score/maxScore)*100);
+  let label,color,fillClass,desc;
+  if(score<=12){label='Bienestar adecuado';color='var(--grn)';fillClass='bfill-ok';desc='Tu nivel de desgaste actual es manejable. Continúa practicando el autocuidado diario para mantenerlo. Recuerda que prevenir es más fácil que recuperarse del burnout.'}
+  else if(score<=24){label='Señal de alerta';color='var(--amb)';fillClass='bfill-alert';desc='Estás mostrando señales de desgaste moderado. Es el momento de pedir ayuda antes de llegar al límite. Considera hablar con un profesional en tu COSAM o llamar al Fono Salud Mental: 800 330 333.'}
+  else{label='Burnout significativo';color='var(--red)';fillClass='bfill-burn';desc='Tu nivel de desgaste es elevado y necesitas apoyo ahora. Esto no es debilidad — es una señal de que llevas demasiado tiempo dando sin recibir. Contacta tu COSAM o llama al 800 330 333 hoy.'}
+  const res=document.getElementById('burnout-result');
+  res.innerHTML=`
+    <div class="burnout-score" style="color:${color}">${score}/${maxScore}</div>
+    <div class="burnout-label" style="color:${color}">${label}</div>
+    <div class="burnout-bar"><div class="burnout-fill ${fillClass}" style="width:${pct}%"></div></div>
+    <p class="burnout-desc">${desc}</p>`;
+  res.classList.add('show');
+  res.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// ============================================================
+// PROTOCOL & SCRIPTS
+// ============================================================
+const PROTOCOLS={
+  daily:[
+    {icon:'M12 2v20M2 12h20',label:'15 minutos de pausa activa',desc:'Caminata, música o respiración profunda. Reduce el cortisol.'},
+    {icon:'M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10zM12 6v6l4 2',label:'Dormir mínimo 6 horas',desc:'Cuando el paciente duerme, tú también. El sueño no es un lujo.'},
+    {icon:'M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z',label:'Alimentarte sin saltarte comidas',desc:'Tu cerebro no puede funcionar en ayunas.'},
+    {icon:'M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2',label:'Mantener un contacto social',desc:'Responde un mensaje. Llama a alguien. No desaparezcas.'}
+  ],
+  weekly:[
+    {icon:'M4.5 12.375a.375.375 0 11.75 0 .375.375 0 01-.75 0zm0-3a.375.375 0 11.75 0 .375.375 0 01-.75 0zm0 6a.375.375 0 11.75 0 .375.375 0 01-.75 0zM12 9h8m-8 3h8m-8 3h8',label:'2 horas de permiso personal',desc:'Sin rol de cuidador. Café con amigos, película, lo que tú quieras.'},
+    {icon:'M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0',label:'Reunión de apoyo o terapia',desc:'Grupos de familiares o psicólogo. Compartir carga previene depresión.'},
+    {icon:'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',label:'Revisar el diario del cuidador',desc:'Identificar la tendencia de mejoría para reportar al médico.'}
+  ],
+  monthly:[
+    {icon:'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2',label:'Chequeo médico propio',desc:'Presión, glucemia, salud mental. No puedes cuidar si estás enfermo.'},
+    {icon:'M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z',label:'Evaluar carga y redistribuir',desc:'¿Hay otro familiar que pueda ayudar más? La delegación no es abandono.'}
+  ]
+};
+
+function buildProtocol(key){
+  const data=PROTOCOLS[key];
+  return data.map(row=>`
+    <div class="protocol-row">
+      <div class="pr-circle"><svg viewBox="0 0 24 24" style="stroke:var(--p);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:16px;height:16px"><path d="${row.icon}"/></svg></div>
+      <div class="pr-text"><strong>${row.label}</strong><span>${row.desc}</span></div>
+    </div>`).join('');
+}
+
+function setProtocol(key,btn){
+  document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('protocol-content').innerHTML=`<div class="card" style="padding:8px 12px">${buildProtocol(key)}</div>`;
+}
+
+const SCRIPTS=[
+  {title:'Cuando el paciente despierta confundido',quote:'"Estás en el hospital, estás a salvo. Te hicieron el tratamiento que el doctor explicó. Todo salió bien. Yo estoy aquí contigo. Ahora descansa."'},
+  {title:'Lo que NO decir nunca',quote:'❌ "¿Cómo que no te acuerdas? Te lo expliqué." ❌ "No seas exagerado/a." ❌ "Ya basta, duérmete."'},
+  {title:'Para pedir relevo a otro familiar',quote:'"Necesito que me reemplaces el [día] en la sesión de TEC. Si no descanso, voy a colapsar, y eso también le hace daño a [nombre]."'},
+  {title:'Para pedir ayuda al equipo médico',quote:'"Yo también estoy muy estresado/a. ¿Hay un psicólogo o grupo de apoyo para familiares al que pueda recurrir?"'}
+];
+
+function buildScripts(){
+  document.getElementById('scripts-content').innerHTML=SCRIPTS.map(s=>`
+    <div class="script-card">
+      <h4>${s.title}</h4>
+      <blockquote>${s.quote}</blockquote>
+    </div>`).join('');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+function init(){
+  buildModules();
+  buildChat();
+  buildBurnout();
+  setProtocol('daily',document.querySelector('.ptab'));
+  buildScripts();
+}
+
+document.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
